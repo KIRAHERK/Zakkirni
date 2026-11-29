@@ -138,4 +138,27 @@ class TaskRepositoryTest {
         assertEquals(id, hits.first().task.id)
         assertTrue(hits.first().note!!.text.contains("بأحمد"))
     }
+
+    @Test
+    fun inAnHourFromTheReminderMovesTheTaskItself() = runBlocking {
+        // Reminder rang at 11:00; "In an hour" means the task is now at 12:00, everywhere.
+        val id = repo.createTask(TaskRepository.NewTask("الاتصال بالرفيق", date = LocalDate.parse("2026-11-10"), time = LocalTime.of(11, 0), reminder = true))
+        repo.snooze(repo.currentOccurrence(id)!!.id, 60)
+        val o = repo.currentOccurrence(id)!!
+        assertEquals("2026-11-10", o.date)
+        assertEquals("12:00", o.time)
+        assertEquals(millis("2026-11-10", 12), o.remindAt)
+        assertEquals(TaskStatus.POSTPONED.name, o.status)
+        assertEquals(ActivityType.POSTPONED.name, db.activity().all().last().type)
+    }
+
+    @Test
+    fun tomorrowFromTheReminderKeepsTheTime() = runBlocking {
+        val id = repo.createTask(TaskRepository.NewTask("مراجعة البنك", date = LocalDate.parse("2026-11-10"), time = LocalTime.of(11, 0), reminder = true))
+        repo.snoozeToTomorrow(repo.currentOccurrence(id)!!.id)
+        val o = repo.currentOccurrence(id)!!
+        assertEquals("2026-11-11", o.date)
+        assertEquals("11:00", o.time)
+        assertEquals(millis("2026-11-11", 11), o.remindAt)
+    }
 }

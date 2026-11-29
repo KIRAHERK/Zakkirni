@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <files-path name="backups" path="backups/" />
+    <!-- The downloaded update, read by Android's install screen. -->
+    <cache-path name="updates" path="updates/" />
 </paths>

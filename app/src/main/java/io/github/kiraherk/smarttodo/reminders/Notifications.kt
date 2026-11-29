@@ -27,7 +27,6 @@ object Notifications {
     const val ID_WEEKLY = 1_000_003
     const val ID_UPDATE = 1_000_004
     const val ID_INBOX = 1_000_005
-    const val ID_INSTALL = 1_000_006
 
     fun createChannels(context: Context) {
         val c = LocaleHelper.wrap(context)

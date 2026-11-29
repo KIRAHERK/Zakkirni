@@ -63,7 +63,6 @@
 
         <receiver android:name=".reminders.AlarmReceiver" android:exported="false" />
         <receiver android:name=".reminders.NotificationActionReceiver" android:exported="false" />
-        <receiver android:name=".update.InstallResultReceiver" android:exported="false" />
         <receiver
             android:name=".reminders.BootReceiver"
             android:exported="true">

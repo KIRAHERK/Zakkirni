@@ -355,12 +355,6 @@
     <string name="update_needs_permission">Allow Zakkirni to install updates (once), then tap Update now.</string>
     <string name="allow_install">Allow</string>
     <string name="update_failed">Update failed.</string>
-    <string name="update_confirm_title">Finish the update</string>
-    <string name="update_confirm_text">Tap here, then press Install.</string>
-    <string name="update_stopped">The update was stopped. Open Settings › Updates and press Update to try again.</string>
-    <string name="update_no_space">Not enough space on the phone. Free some space and try again.</string>
-    <string name="update_blocked">The phone blocked the update. Check that installing from Zakkirni is allowed, then try again.</string>
-    <string name="update_try_again">Something went wrong. Open Settings › Updates and press Update to try again.</string>
     <string name="update_check_failed">Could not check for updates.</string>
     <string name="update_bad_signature">This file is not signed by the official app, so it was not installed.</string>
     <string name="update_debug_build">This is a test build; updates only work in the official version.</string>

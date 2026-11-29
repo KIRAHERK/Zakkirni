@@ -353,12 +353,6 @@
     <string name="update_needs_permission">اسمح لتطبيق «ذكّرني» بتثبيت التحديثات (مرة واحدة)، ثم اضغط «حدّث الآن».</string>
     <string name="allow_install">سماح</string>
     <string name="update_failed">فشل التحديث.</string>
-    <string name="update_confirm_title">أكمل التحديث</string>
-    <string name="update_confirm_text">اضغط هنا، ثم اضغط «تثبيت».</string>
-    <string name="update_stopped">توقف التحديث. افتح الإعدادات ← التحديثات واضغط «حدّث الآن» للمحاولة مرة أخرى.</string>
-    <string name="update_no_space">لا توجد مساحة كافية في الهاتف. احذف بعض الملفات ثم حاول مرة أخرى.</string>
-    <string name="update_blocked">منع الهاتف التحديث. تأكد من السماح بالتثبيت من «ذكّرني» ثم حاول مرة أخرى.</string>
-    <string name="update_try_again">حدث خطأ. افتح الإعدادات ← التحديثات واضغط «حدّث الآن» للمحاولة مرة أخرى.</string>
     <string name="update_check_failed">تعذّر البحث عن تحديث.</string>
     <string name="update_bad_signature">هذا الملف غير موقّع من التطبيق الرسمي، لذلك لم يُثبَّت.</string>
     <string name="update_debug_build">هذه نسخة تجريبية؛ التحديث يعمل في النسخة الرسمية فقط.</string>

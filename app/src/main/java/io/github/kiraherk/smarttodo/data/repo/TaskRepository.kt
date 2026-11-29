@@ -315,19 +315,19 @@ class TaskRepository(
         onRemindersChanged()
     }
 
+    /** "In an hour" on a reminder: the task itself moves (time, history, AI), not just the alarm. */
     suspend fun snooze(occurrenceId: Long, minutes: Int) {
         val o = occ.get(occurrenceId) ?: return
-        occ.update(o.copy(remindAt = now() + minutes * 60_000L, reminderFiredAt = null, updatedAt = now()))
-        onRemindersChanged()
+        val at = java.time.LocalDateTime.now(clock).plusMinutes(minutes.toLong()).withSecond(0).withNano(0)
+        reschedule(o.taskId, at.toLocalDate(), at.toLocalTime(), postponed = true)
     }
 
+    /** "Tomorrow" on a reminder: same time, next day. */
     suspend fun snoozeToTomorrow(occurrenceId: Long) {
         val o = occ.get(occurrenceId) ?: return
         val t = tasks.get(o.taskId) ?: return
         val time = Dates.parseTime(o.time) ?: Dates.parseTime(t.time) ?: Dates.parseTime(defaultReminderTime()) ?: LocalTime.of(9, 0)
-        val at = today().plusDays(1).atTime(time).atZone(clock.zone).toInstant().toEpochMilli()
-        occ.update(o.copy(remindAt = at, reminderFiredAt = null, updatedAt = now()))
-        onRemindersChanged()
+        reschedule(o.taskId, today().plusDays(1), time, postponed = true)
     }
 
     suspend fun markReminderFired(occurrenceId: Long) {

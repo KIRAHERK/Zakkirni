@@ -82,7 +82,7 @@ class ContextBuilder(
         val activityLines = activity.map { a ->
             val x = a.activity
             val change = if (x.toStatus != null) " ${x.fromStatus ?: ""}→${x.toStatus}" else ""
-            "${day(x.at)} | #${a.task.id} ${a.task.title} [${names[a.task.category] ?: a.task.category}] | ${x.type}$change${x.text?.let { " | $it" } ?: ""}"
+            "${stamp(x.at)} | #${a.task.id} ${a.task.title} [${names[a.task.category] ?: a.task.category}] | ${x.type}$change${x.text?.let { " | $it" } ?: ""}"
         }
         val budget = maxChars - openSection.length - matchSection.length - 200
         val kept = ArrayDeque<String>()
@@ -95,7 +95,7 @@ class ContextBuilder(
         return buildString {
             append(openSection)
             appendLine()
-            appendLine("HISTORY, LAST 90 DAYS (date | task | what happened):")
+            appendLine("HISTORY, LAST 90 DAYS (date and time it happened | task | what happened):")
             if (kept.isEmpty()) appendLine("(nothing yet)")
             kept.forEach { appendLine(it) }
             appendLine()
@@ -126,4 +126,7 @@ class ContextBuilder(
     }
 
     private fun day(millis: Long): String = Instant.ofEpochMilli(millis).atZone(zone()).toLocalDate().toString()
+
+    /** When something happened, to the minute: "done at 19:46", not the time the task was planned for. */
+    private fun stamp(millis: Long): String = Instant.ofEpochMilli(millis).atZone(zone()).let { "${it.toLocalDate()} %02d:%02d".format(it.hour, it.minute) }
 }
